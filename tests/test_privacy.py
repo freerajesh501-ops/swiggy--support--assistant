@@ -24,3 +24,13 @@ def test_password_is_redacted():
 def test_find_phone_masked():
     assert find_phone_masked("reach me at +91 9876543210") == "XXXXXX3210"
     assert find_phone_masked("no phone here") is None
+
+
+def test_choose_model_prefers_stable_full_flash():
+    from swiggy_assistant.llm import choose_model
+
+    names = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.6-flash-preview-05", "gemini-3.6-pro",
+             "gemini-3.6-flash-image", "text-embedding-004", "gemma-3-27b-it"]
+    assert choose_model(names) == "gemini-3.6-flash"
+    assert choose_model(["gemini-3.5-flash-lite"]) == "gemini-3.5-flash-lite"
+    assert choose_model(["text-embedding-004"]) is None

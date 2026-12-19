@@ -37,6 +37,8 @@ with st.sidebar:
     model = st.text_input("Model", value=DEFAULT_MODEL)
     show_agent_view = st.toggle("Show agent view", value=True,
                                 help="Sources, confidence, escalation and the handoff record. Customers never see this.")
+    if st.session_state.get("resolved_model"):
+        st.caption(f"Model in use: {st.session_state['resolved_model']}")
     if st.button("New conversation"):
         st.session_state.pop("chat", None)
         st.session_state.pop("history", None)
@@ -83,9 +85,12 @@ if prompt := st.chat_input("Ask about refunds, delivery, cancellations or your a
     from swiggy_assistant.llm import GeminiClient
 
     try:
-        assistant = SupportAssistant(GeminiClient(api_key=key, model=model))
+        use_model = st.session_state.get("resolved_model", model) if model == DEFAULT_MODEL else model
+        client = GeminiClient(api_key=key, model=use_model)
+        assistant = SupportAssistant(client)
         with st.spinner("Checking the knowledge base..."):
             result = assistant.respond(prompt, st.session_state.history)
+        st.session_state["resolved_model"] = client.model_name
     except Exception as exc:
         st.error(f"Could not get a reply: {exc}")
         st.stop()
