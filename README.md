@@ -178,7 +178,7 @@ swiggy--support--assistant/
 │   ├── grader.py                 Automatic G1 to G6 grading
 │   ├── report.py                 Markdown reliability report
 │   └── evaluate.py               Command-line test runner
-├── tests/                        52 unit tests (run in CI)
+├── tests/                        53 unit tests (run in CI)
 └── results/                      Evaluation reports
 ```
 
@@ -194,7 +194,7 @@ swiggy--support--assistant/
 - [ ] Retrieval (embeddings) instead of sending the whole knowledge base, for larger packs
 - [ ] An LLM-as-judge pass alongside the rule-based grader, checked against human grades
 - [ ] Compare several models on the same test set
-- [ ] Deploy the demo on Streamlit Community Cloud
+- [x] Deploy the demo on Streamlit Community Cloud
 
 ---
 
