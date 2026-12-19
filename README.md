@@ -5,6 +5,10 @@
 ![Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+### [▶ Try the live demo](https://swiggy--support--assistant-m7hbvynem6dt5vkwv5evd5.streamlit.app/)
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://swiggy--support--assistant-m7hbvynem6dt5vkwv5evd5.streamlit.app/)
+
 A customer-support AI assistant for food-delivery questions that **answers only from a knowledge base, knows when to hand over to a human, and is measured by an automatic test harness**.
 
 > **Unofficial practice project.** Not affiliated with or endorsed by Swiggy. Every policy, number and team name in `data/` is invented for this project and is **not** Swiggy's real policy.
