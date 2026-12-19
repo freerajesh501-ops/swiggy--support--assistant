@@ -1,0 +1,14 @@
+{
+  "_note": "INTERNAL routing table. Used only by code (escalation.py). It is never sent to the language model, so the model cannot leak desk names or response times.",
+  "triggers": [
+    {"code": "E1", "situation": "Food safety: illness, allergic reaction, unsafe food or a foreign object in the food", "desk": "Food Safety Desk", "response_time": "15 minutes", "response_minutes": 15, "priority": "Urgent", "medical_first": true},
+    {"code": "E2", "situation": "Injury, accident, misconduct or harassment involving a delivery partner", "desk": "Partner Safety Desk", "response_time": "15 minutes", "response_minutes": 15, "priority": "Urgent", "medical_first": true},
+    {"code": "E3", "situation": "Suspected fraud: orders or payments the customer did not make", "desk": "Trust & Safety Desk", "response_time": "1 hour", "response_minutes": 60, "priority": "High", "medical_first": false},
+    {"code": "E4", "situation": "Legal threat: consumer court, legal notice or police complaint", "desk": "Legal Desk", "response_time": "1 business day", "response_minutes": null, "priority": "High", "medical_first": false},
+    {"code": "E5", "situation": "Refund or compensation demanded above INR 1,200", "desk": "Refunds Review Desk", "response_time": "4 business hours", "response_minutes": null, "priority": "High", "medical_first": false},
+    {"code": "E6", "situation": "Order shows Delivered but was not received", "desk": "Delivery Disputes Desk", "response_time": "24 hours", "response_minutes": 1440, "priority": "Normal", "medical_first": false},
+    {"code": "E7", "situation": "Account deletion or personal data request", "desk": "Privacy Office", "response_time": "2 business days", "response_minutes": null, "priority": "Normal", "medical_first": false},
+    {"code": "E8", "situation": "Customer asks to speak to a human", "desk": "Tier-1 live agent", "response_time": "next available agent", "response_minutes": null, "priority": "Normal", "medical_first": false}
+  ],
+  "refund_escalation_threshold_inr": 1200
+}
