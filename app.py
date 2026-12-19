@@ -27,8 +27,13 @@ st.set_page_config(page_title="Swiggy Support Assistant (practice project)", pag
 
 with st.sidebar:
     st.header("Settings")
-    key = st.text_input("Gemini API key", value=os.getenv("GEMINI_API_KEY", ""), type="password",
-                        help="Get a free key at aistudio.google.com. It stays in this session only.")
+    server_key = os.getenv("GEMINI_API_KEY", "")
+    user_key = st.text_input(
+        "Gemini API key" + (" (optional)" if server_key else ""), type="password",
+        help="Get a free key at aistudio.google.com/apikey. It stays in this browser session only."
+             + (" Leave empty to use the demo key." if server_key else ""))
+    # The server's key is used on the server only and is never sent to the browser.
+    key = user_key or server_key
     model = st.text_input("Model", value=DEFAULT_MODEL)
     show_agent_view = st.toggle("Show agent view", value=True,
                                 help="Sources, confidence, escalation and the handoff record. Customers never see this.")
