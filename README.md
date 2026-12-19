@@ -156,7 +156,7 @@ pytest -q
 ## Project structure
 
 ```
-swiggy-support-assistant/
+swiggy--support--assistant/
 ├── app.py                        Streamlit chat demo with agent view
 ├── data/
 │   ├── knowledge_base.json       29 synthetic articles (with deliberate defects)
